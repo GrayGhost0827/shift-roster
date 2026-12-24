@@ -1,0 +1,10 @@
+# 本仓库只公开作品集白名单：README / LICENSE / docs / releases / screenshots
+# 以下为本地源码、测试与构建产物，不随仓库推送
+app/
+test/
+dev/
+build/
+*.properties
+screenshot-plan.md
+shots.txt
+*.idsig
