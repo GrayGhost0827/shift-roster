@@ -6,7 +6,7 @@
 
 ![班表首页：今日夜班、实时状态、本月指标与接下来 7 天](screenshots/01-home.png)
 
-`Android 8.0+` · `离线可用` · `不申请网络权限` · `零第三方依赖` · `APK 约 86 KB` · `大字模式 1.2×` · `v1.0`
+`Android 8.0+` · `离线可用` · `不申请网络权限` · `零第三方依赖` · `APK 约 91 KB` · `大字模式 1.2×` · `v1.0`
 
 ---
 
@@ -56,7 +56,9 @@
 
 ### 下载安装
 
-- 下载 [`releases/班表-v1.0.apk`](releases/班表-v1.0.apk)（约 86 KB / 86,571 字节，Android 8.0+，minSdk 26 / targetSdk 34）。
+- 下载 [`releases/ShiftCal-v1.0.apk`](releases/ShiftCal-v1.0.apk)（约 91 KB / 90,667 字节，Android 8.0+，minSdk 26 / targetSdk 34）。
+- 发布签名：release 证书 `CN=GrayGhost Portfolio`（RSA 4096，SHA-256 `0805ae3e75bdb62452253a5537e5527425fed13a42b0b770a80ba95f996e863c`）；校验方式与证书详情见 [`docs/测试报告.md`](docs/测试报告.md)。
+- 镜像：[AtomGit · GrayGhost/shift-roster](https://atomgit.com/GrayGhost/shift-roster)（GitHub 为主仓库，内容同步更新）。
 - 文件管理器点开安装；首次需允许「安装未知应用」。新版本直接覆盖安装，数据保留；卸载会清空本地数据，请先备份。
 - 完整步骤、各页说明与换机流程见 [`docs/使用说明.md`](docs/使用说明.md)；测试证据见 [`docs/测试报告.md`](docs/测试报告.md)。
 - 本仓库是作品集项目：公开可安装 APK、截图与技术文档，**不包含完整源码**；关键实现以真实代码片段形式放在 [`docs/技术实现.md`](docs/技术实现.md)。
@@ -72,7 +74,7 @@
 | 决策 | 选择 | 理由 |
 | --- | --- | --- |
 | 语言 / UI | 纯 Java 8 + 原生 View，无 XML layout | 不引入 AndroidX/Material，界面全在 `MainActivity` 里按断点拼装，行为可控、包体小 |
-| 依赖 | 零第三方依赖，APK 仅 86,571 字节 | 只用 `android.jar` + JDK；xlsx、日期、UI 小件都自己实现 |
+| 依赖 | 零第三方依赖，APK 仅 90,667 字节 | 只用 `android.jar` + JDK；xlsx、日期、UI 小件都自己实现 |
 | 存储 | 本机 JSON（`files/shiftroster.json`），原子写 + `.bak` 回退 | 单用户、数据量小；无数据库、无迁移成本；`allowBackup=false` |
 | 权限 | 仅 `POST_NOTIFICATIONS`；无 INTERNET、无存储权限 | 提醒才需要通知；文件读写全部走 SAF，数据不出本机 |
 | 构建 | `aapt2 → javac → d8 → apksigner`，脚本可复现 | 不依赖 Gradle；v2/v3 签名通过校验 |
@@ -195,7 +197,7 @@ MainActivity（4 tab：首页 / 月历 / 统计 / 设置；render() 统一重绘
 
 ```
 portfolio/repos/shift-roster/
-├── README.md / LICENSE / .gitignore / releases/班表-v1.0.apk / screenshots/01-home.png…05-settings.png  # 公开
+├── README.md / LICENSE / .gitignore / releases/ShiftCal-v1.0.apk / screenshots/01-home.png…05-settings.png  # 公开
 ├── docs/                                 # 公开：使用说明 / 技术实现 / 开发日志 / 测试报告
 ├── screenshot-plan.md                    # 本地，不公开
 ├── app/                                  # 本地，不公开：AndroidManifest.xml、res/、src/com/dsh/
